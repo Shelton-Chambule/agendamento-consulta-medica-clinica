@@ -1,6 +1,6 @@
 package com.clinica.agendamento_consulta_medica.service;
-import com.clinica.agendamento_consulta_medica.dto.account.AccountRequest;
-import com.clinica.agendamento_consulta_medica.dto.account.AccountResponse;
+import com.clinica.agendamento_consulta_medica.dto.request.AccountRequest;
+import com.clinica.agendamento_consulta_medica.dto.response.AccountResponse;
 import com.clinica.agendamento_consulta_medica.entity.Account;
 import com.clinica.agendamento_consulta_medica.entity.enums.AccountRole;
 import com.clinica.agendamento_consulta_medica.exception.ResourceNotFoundException;
@@ -54,15 +54,13 @@ public class AccountService implements UserDetailsService {
             throw new AccessDeniedException("You do not have permission to create administrator accounts.");
         }
 
-        Account account = new Account();
-
-        account.setLogin(request.getLogin());
+        Account account = accountMapper.toEntity(request);
         account.setAccountRole(AccountRole.ADMIN);
         account.setPassword(passwordEncoder.encode(request.getPassword()));
 
-        accountRepository.save(account);
+        Account save  = accountRepository.save(account);
         log.info("Admin account created successfully with login: {}", request.getLogin());
-        return accountMapper.toResponse(account);
+        return accountMapper.toResponse(save);
 
     }
 
@@ -76,13 +74,16 @@ public class AccountService implements UserDetailsService {
         });
 
         Account account = currentUserService.getCurrentUser();
-
-        account.setAccountRole(AccountRole.ADMIN);
         account.setLogin(accountRequest.getLogin());
-        account.setPassword(passwordEncoder.encode(account.getPassword()));
+        account.setPassword(passwordEncoder.encode(accountRequest.getPassword()));
+        account.setAccountRole(AccountRole.ADMIN);
 
         Account saveAccount = accountRepository.save(account);
         log.info("Account id {} updated successfully.", accountId);
         return accountMapper.toResponse(saveAccount);
     }
+
+
+
+
 }

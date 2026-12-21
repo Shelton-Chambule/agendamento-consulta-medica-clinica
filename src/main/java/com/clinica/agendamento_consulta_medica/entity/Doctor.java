@@ -40,5 +40,11 @@ public class Doctor {
     @OneToMany(mappedBy = "doctor")
     private Set<MedicalSchedule> medicalSchedules = new HashSet<>();
 
+    public Doctor(Long doctorId, String name, String phone, Account account) {
+        this.doctorId = doctorId;
+        this.name = name;
+        this.phone = phone;
+        this.account = account;
+    }
 }
 

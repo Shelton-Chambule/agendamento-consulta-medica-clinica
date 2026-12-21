@@ -1,17 +1,12 @@
 package com.clinica.agendamento_consulta_medica.mapper;
-import com.clinica.agendamento_consulta_medica.dto.medicalShedule.MedicalSheduleResponse;
+import com.clinica.agendamento_consulta_medica.dto.response.MedicalSheduleResponse;
 import com.clinica.agendamento_consulta_medica.entity.MedicalSchedule;
-import org.springframework.data.domain.Page;
-import org.springframework.stereotype.Component;
+import org.mapstruct.Mapper;
 
-@Component
-public class MedicalScheduleMapper {
+@Mapper(componentModel = "spring")
+public interface MedicalScheduleMapper {
 
-    public MedicalSheduleResponse toResponse(MedicalSchedule medicalSchedule) {
-        return new MedicalSheduleResponse(medicalSchedule);
-    }
+     @org.mapstruct.Mapping(source = "doctor.doctorId", target = "doctorId")
+     MedicalSheduleResponse toResponse(MedicalSchedule medicalSchedule);
 
-    public Page<MedicalSheduleResponse> toResponsePage(Page<MedicalSchedule> medicalSchedules) {
-        return medicalSchedules.map(this::toResponse);
-    }
 }

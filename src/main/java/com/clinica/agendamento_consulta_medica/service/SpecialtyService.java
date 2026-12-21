@@ -1,6 +1,6 @@
 package com.clinica.agendamento_consulta_medica.service;
-import com.clinica.agendamento_consulta_medica.dto.specialty.SpecialtyRequest;
-import com.clinica.agendamento_consulta_medica.dto.specialty.SpecialtyResponse;
+import com.clinica.agendamento_consulta_medica.dto.request.SpecialtyRequest;
+import com.clinica.agendamento_consulta_medica.dto.response.SpecialtyResponse;
 import com.clinica.agendamento_consulta_medica.entity.Doctor;
 import com.clinica.agendamento_consulta_medica.entity.Specialty;
 import com.clinica.agendamento_consulta_medica.exception.AccessDeniedException;
@@ -50,7 +50,8 @@ public class SpecialtyService {
     public Page<SpecialtyResponse> findAll(Pageable pageable) {
         log.debug("Fetching specialties page: {}", pageable);
         Page<Specialty> specialties = especialtyRepository.findAll(pageable);
-        return specialtyMapper.toResponsePage(specialties);
+        Page<SpecialtyResponse> specialtyResponsePage = specialties.map(specialtyMapper::toResponse);
+        return specialtyResponsePage;
     }
 
     public SpecialtyResponse findById(Long id) {

@@ -1,12 +1,11 @@
 package com.clinica.agendamento_consulta_medica.controller;
-import com.clinica.agendamento_consulta_medica.dto.specialty.SpecialtyRequest;
-import com.clinica.agendamento_consulta_medica.dto.specialty.SpecialtyResponse;
+import com.clinica.agendamento_consulta_medica.dto.request.SpecialtyRequest;
+import com.clinica.agendamento_consulta_medica.dto.response.SpecialtyResponse;
 import com.clinica.agendamento_consulta_medica.service.SpecialtyService;
 import jakarta.validation.Valid;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
-import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;

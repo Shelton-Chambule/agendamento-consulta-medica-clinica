@@ -1,6 +1,7 @@
 package com.clinica.agendamento_consulta_medica.service;
-import com.clinica.agendamento_consulta_medica.dto.medicalShedule.MedicalScheduleRequest;
-import com.clinica.agendamento_consulta_medica.dto.medicalShedule.MedicalSheduleResponse;
+import com.clinica.agendamento_consulta_medica.dto.request.MedicalScheduleRequest;
+import com.clinica.agendamento_consulta_medica.dto.response.MedicalSheduleResponse;
+import com.clinica.agendamento_consulta_medica.dto.response.SpecialtyResponse;
 import com.clinica.agendamento_consulta_medica.entity.Doctor;
 import com.clinica.agendamento_consulta_medica.entity.MedicalSchedule;
 import com.clinica.agendamento_consulta_medica.exception.AccessDeniedException;
@@ -59,7 +60,8 @@ public class MedicalScheduleService {
     public Page<MedicalSheduleResponse> findAll(Pageable pageable) {
         log.debug("Fetching medical schedules page: {}", pageable);
         Page<MedicalSchedule> medicalSchedules = medicalScheduleRepository.findAll(pageable);
-        return medicalScheduleMapper.toResponsePage(medicalSchedules);
+        Page<MedicalSheduleResponse> medicalSheduleResponses = medicalSchedules.map(medicalScheduleMapper::toResponse);
+        return medicalSheduleResponses;
     }
 
     public MedicalSheduleResponse findById(Long id) {

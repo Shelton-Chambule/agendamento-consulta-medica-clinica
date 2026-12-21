@@ -15,6 +15,7 @@ import java.util.List;
 @Setter
 @EqualsAndHashCode(of = "id")
 @NoArgsConstructor
+@AllArgsConstructor
 @Table(name = "tb_account")
 @Entity
 public class Account implements UserDetails {

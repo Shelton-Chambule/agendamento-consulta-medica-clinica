@@ -1,5 +1,5 @@
-package com.clinica.agendamento_consulta_medica.dto.doctor;
-import com.clinica.agendamento_consulta_medica.dto.medicalShedule.MedicalScheduleRequest;
+package com.clinica.agendamento_consulta_medica.dto.response;
+import com.clinica.agendamento_consulta_medica.dto.request.MedicalScheduleRequest;
 import com.clinica.agendamento_consulta_medica.entity.Doctor;
 import com.clinica.agendamento_consulta_medica.entity.Specialty;
 import lombok.Getter;

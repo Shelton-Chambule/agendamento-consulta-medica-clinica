@@ -1,17 +1,33 @@
 package com.clinica.agendamento_consulta_medica.mapper;
-import com.clinica.agendamento_consulta_medica.dto.doctor.DoctorResponse;
+import com.clinica.agendamento_consulta_medica.dto.request.DoctorRequest;
+import com.clinica.agendamento_consulta_medica.dto.response.DoctorResponse;
 import com.clinica.agendamento_consulta_medica.entity.Doctor;
-import org.springframework.data.domain.Page;
-import org.springframework.stereotype.Component;
+import com.clinica.agendamento_consulta_medica.entity.Specialty;
+import com.clinica.agendamento_consulta_medica.entity.MedicalSchedule;
+import com.clinica.agendamento_consulta_medica.dto.request.MedicalScheduleRequest;
+import org.mapstruct.Mapper;
+import org.mapstruct.Mapping;
 
-@Component
-public class DoctorMapper {
+@Mapper(componentModel = "spring")
+public interface DoctorMapper {
 
-    public DoctorResponse toResponse(Doctor doctor) {
-        return new DoctorResponse(doctor);
-    }
+     @Mapping(target = "doctorId", ignore = true)
+     @Mapping(target = "account", ignore = true)
+     @Mapping(target = "specialties", ignore = true)
+     @Mapping(target = "consultations", ignore = true)
+     @Mapping(target = "medicalSchedules", ignore = true)
+     Doctor toEntity(DoctorRequest doctorRequest);
 
-    public Page<DoctorResponse> toResponsePage(Page<Doctor> doctors) {
-        return doctors.map(this::toResponse);
-    }
+     @Mapping(source = "doctorId", target = "id")
+     @Mapping(source = "account.login", target = "login")
+     @Mapping(source = "specialties", target = "specialtyDto")
+     @Mapping(source = "medicalSchedules", target = "medicalSchedule")
+     DoctorResponse toResponse(Doctor doctor);
+
+     default String toSpecialtyName(Specialty specialty) {
+         return specialty == null ? null : specialty.getName();
+     }
+
+     @Mapping(source = "doctor.doctorId", target = "doctorId")
+     MedicalScheduleRequest toRequest(MedicalSchedule medicalSchedule);
 }

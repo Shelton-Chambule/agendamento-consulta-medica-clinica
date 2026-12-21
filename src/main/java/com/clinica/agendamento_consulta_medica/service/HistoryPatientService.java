@@ -1,5 +1,5 @@
 package com.clinica.agendamento_consulta_medica.service;
-import com.clinica.agendamento_consulta_medica.dto.history.HistoryPatientResponse;
+import com.clinica.agendamento_consulta_medica.dto.response.HistoryPatientResponse;
 import com.clinica.agendamento_consulta_medica.entity.Consultation;
 import com.clinica.agendamento_consulta_medica.entity.HistoryPatient;
 import com.clinica.agendamento_consulta_medica.mapper.HistoryPatientMapper;
@@ -40,7 +40,8 @@ public class HistoryPatientService {
     public Page<HistoryPatientResponse> findAll(Pageable pageable) {
         log.debug("Fetching consultation history page: {}", pageable);
         Page<HistoryPatient> historyPatientPage = historyPatientRepository.findAll(pageable);
-        return historyPatientMapper.toResponsePage(historyPatientPage);
+        Page<HistoryPatientResponse> historyPatientResponsePage = historyPatientPage.map(historyPatientMapper::toResponse);
+        return historyPatientResponsePage;
     }
 
     public HistoryPatientResponse findById(Long id) {

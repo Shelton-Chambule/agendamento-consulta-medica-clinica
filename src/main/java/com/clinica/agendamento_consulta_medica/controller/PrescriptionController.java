@@ -1,6 +1,6 @@
 package com.clinica.agendamento_consulta_medica.controller;
-import com.clinica.agendamento_consulta_medica.dto.prescrition.PrescriptionRequest;
-import com.clinica.agendamento_consulta_medica.dto.prescrition.PrescriptionResponse;
+import com.clinica.agendamento_consulta_medica.dto.request.PrescriptionRequest;
+import com.clinica.agendamento_consulta_medica.dto.response.PrescriptionResponse;
 import com.clinica.agendamento_consulta_medica.service.PrescriptionService;
 import jakarta.validation.Valid;
 import lombok.extern.slf4j.Slf4j;

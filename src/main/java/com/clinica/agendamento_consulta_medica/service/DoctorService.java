@@ -1,6 +1,6 @@
 package com.clinica.agendamento_consulta_medica.service;
-import com.clinica.agendamento_consulta_medica.dto.doctor.DoctorRequest;
-import com.clinica.agendamento_consulta_medica.dto.doctor.DoctorResponse;
+import com.clinica.agendamento_consulta_medica.dto.request.DoctorRequest;
+import com.clinica.agendamento_consulta_medica.dto.response.DoctorResponse;
 import com.clinica.agendamento_consulta_medica.entity.Account;
 import com.clinica.agendamento_consulta_medica.entity.Doctor;
 import com.clinica.agendamento_consulta_medica.entity.Specialty;
@@ -14,6 +14,7 @@ import com.clinica.agendamento_consulta_medica.repository.AccountRepository;
 import com.clinica.agendamento_consulta_medica.repository.DoctorRepository;
 import com.clinica.agendamento_consulta_medica.repository.SpecialtyRepository;
 import jakarta.transaction.Transactional;
+import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.data.domain.Page;
@@ -24,6 +25,7 @@ import org.springframework.stereotype.Service;
 
 @Slf4j
 @Service
+@RequiredArgsConstructor
 public class DoctorService {
 
     private final DoctorRepository doctorRepository;
@@ -31,16 +33,6 @@ public class DoctorService {
     private final PasswordEncoder passwordEncoder;
     private final DoctorMapper doctorMapper;
     private final SpecialtyRepository specialtyRepository;
-
-    public DoctorService(DoctorRepository doctorRepository, AccountRepository accountRepository,
-                         PasswordEncoder passwordEncoder, DoctorMapper doctorMapper,
-                         SpecialtyRepository specialtyRepository) {
-        this.doctorRepository = doctorRepository;
-        this.accountRepository = accountRepository;
-        this.passwordEncoder = passwordEncoder;
-        this.doctorMapper = doctorMapper;
-        this.specialtyRepository = specialtyRepository;
-    }
 
     @Transactional
     public DoctorResponse registerDoctor(DoctorRequest request) {
@@ -60,9 +52,7 @@ public class DoctorService {
         account.setPassword(passwordEncoder.encode(request.getPassword()));
         account.setAccountRole(AccountRole.DOCTOR);
 
-        Doctor doctor = new Doctor();
-        doctor.setName(request.getName());
-        doctor.setPhone(request.getPhone());
+        Doctor doctor = doctorMapper.toEntity(request);
         doctor.setAccount(account);
 
         Doctor saved = doctorRepository.save(doctor);
@@ -80,7 +70,8 @@ public class DoctorService {
     public Page<DoctorResponse> findAll(Pageable pageable) {
         log.debug("Fetching doctors page: {}", pageable);
         Page<Doctor> doctors = doctorRepository.findAll(pageable);
-        return doctorMapper.toResponsePage(doctors);
+        Page<DoctorResponse> doctorResponsePage = doctors.map(doctorMapper::toResponse);
+        return doctorResponsePage;
     }
 
     public DoctorResponse findById(Long id, Authentication authentication) {

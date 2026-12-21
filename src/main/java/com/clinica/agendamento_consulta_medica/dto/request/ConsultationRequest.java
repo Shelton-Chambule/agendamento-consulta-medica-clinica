@@ -1,4 +1,4 @@
-package com.clinica.agendamento_consulta_medica.dto.consultation;
+package com.clinica.agendamento_consulta_medica.dto.request;
 import com.clinica.agendamento_consulta_medica.entity.Consultation;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import com.fasterxml.jackson.annotation.JsonProperty;
@@ -6,6 +6,7 @@ import jakarta.validation.constraints.FutureOrPresent;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
+import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
@@ -17,6 +18,7 @@ import java.time.LocalTime;
 @Setter
 @Getter
 @NoArgsConstructor
+@AllArgsConstructor
 public class ConsultationRequest {
 
     @JsonFormat(pattern = "dd/MM/yyyy HH:mm:ss")
@@ -36,7 +38,7 @@ public class ConsultationRequest {
     private Duration duration;
 
     @NotBlank
-    private   String consultationDescription;
+    private String consultationDescription;
 
     @Positive(message = "The value not can negative")
     @NotNull(message = "the id doctor not can be null")
@@ -47,6 +49,7 @@ public class ConsultationRequest {
         date = consultation.getDate();
         startTime = consultation.getStartTime();
         duration = consultation.getDuration();
+        consultationDescription = consultation.getConsultationDescription();
         doctor = consultation.getDoctor().getDoctorId();
     }
 }

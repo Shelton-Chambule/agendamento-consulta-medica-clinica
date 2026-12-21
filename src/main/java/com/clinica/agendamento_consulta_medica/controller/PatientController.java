@@ -1,6 +1,6 @@
 package com.clinica.agendamento_consulta_medica.controller;
-import com.clinica.agendamento_consulta_medica.dto.patient.PatientRequest;
-import com.clinica.agendamento_consulta_medica.dto.patient.PatientResponse;
+import com.clinica.agendamento_consulta_medica.dto.request.PatientRequest;
+import com.clinica.agendamento_consulta_medica.dto.response.PatientResponse;
 import com.clinica.agendamento_consulta_medica.service.PatientService;
 import jakarta.validation.Valid;
 import lombok.extern.slf4j.Slf4j;
@@ -25,20 +25,19 @@ public class PatientController {
     @PostMapping("/save")
     public ResponseEntity<PatientResponse> createPatient(@Valid  @RequestBody PatientRequest patientRequestDTO) {
         log.info("Receiving request to create patient: {}", patientRequestDTO);
-        PatientResponse patient = patientService.registerPatient(patientRequestDTO);
-        return ResponseEntity.status(HttpStatus.CREATED).body(patient);
+        return ResponseEntity.status(HttpStatus.CREATED).body( patientService.registerPatient(patientRequestDTO));
     }
 
     @GetMapping("/getAllPatient")
     public ResponseEntity<Page<PatientResponse>> getAllPatient(Pageable pageable) {
         log.info("Receiving request to list all patients");
-        return ResponseEntity.ok().body(patientService.findAll(pageable));
+        return ResponseEntity.ok().body(patientService.findAllPatient(pageable));
     }
 
     @GetMapping("/{patientId}")
     public ResponseEntity<PatientResponse> getOnePatient(@PathVariable Long patientId, Authentication authentication) {
         log.info("Receiving request to fetch patient with id: {}", patientId);
-        return ResponseEntity.ok().body(patientService.findById(patientId,authentication));
+        return ResponseEntity.status(HttpStatus.OK).body(patientService.findByIdPatient(patientId,authentication));
     }
 
     @DeleteMapping("/{patientId}")
@@ -51,6 +50,6 @@ public class PatientController {
     @PutMapping("/{patientId}")
     public ResponseEntity<PatientResponse> updateOnePatient(@PathVariable Long patientId, @Valid @RequestBody PatientRequest patient,Authentication authentication) {
         log.info("Receiving request to update patient with id: {}", patientId);
-        return ResponseEntity.ok().body(patientService.updatePatient(patientId, patient,authentication));
+        return ResponseEntity.status(HttpStatus.OK).body(patientService.updatePatient(patientId, patient,authentication));
     }
 }
