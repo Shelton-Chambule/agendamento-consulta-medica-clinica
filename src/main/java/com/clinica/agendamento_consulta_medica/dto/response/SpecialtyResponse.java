@@ -1,4 +1,4 @@
-package com.clinica.agendamento_consulta_medica.dto.specialty;
+package com.clinica.agendamento_consulta_medica.dto.response;
 import com.clinica.agendamento_consulta_medica.entity.Specialty;
 import lombok.Getter;
 import lombok.NoArgsConstructor;

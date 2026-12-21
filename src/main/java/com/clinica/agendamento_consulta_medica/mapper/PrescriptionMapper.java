@@ -1,17 +1,11 @@
 package com.clinica.agendamento_consulta_medica.mapper;
-import com.clinica.agendamento_consulta_medica.dto.prescrition.PrescriptionResponse;
+import com.clinica.agendamento_consulta_medica.dto.response.PrescriptionResponse;
 import com.clinica.agendamento_consulta_medica.entity.Prescription;
-import org.springframework.data.domain.Page;
-import org.springframework.stereotype.Component;
+import org.mapstruct.Mapper;
 
-@Component
-public class PrescriptionMapper {
+@Mapper(componentModel = "spring")
+public interface PrescriptionMapper {
 
-    public PrescriptionResponse toResponse(Prescription prescription) {
-        return new PrescriptionResponse(prescription);
-    }
+     PrescriptionResponse toResponse(Prescription prescription);
 
-    public Page<PrescriptionResponse> toResponsePage(Page<Prescription> prescriptions) {
-        return prescriptions.map(this::toResponse);
-    }
 }

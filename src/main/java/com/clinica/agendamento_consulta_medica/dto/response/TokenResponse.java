@@ -1,4 +1,4 @@
-package com.clinica.agendamento_consulta_medica.dto.token;
+package com.clinica.agendamento_consulta_medica.dto.response;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;

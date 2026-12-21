@@ -1,4 +1,4 @@
-package com.clinica.agendamento_consulta_medica.dto.prescrition;
+package com.clinica.agendamento_consulta_medica.dto.request;
 import com.clinica.agendamento_consulta_medica.entity.Prescription;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.validation.constraints.NotBlank;

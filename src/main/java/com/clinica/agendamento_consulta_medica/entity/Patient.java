@@ -37,4 +37,11 @@ public class Patient {
     @OneToOne(optional = false, cascade = CascadeType.ALL)
     @JoinColumn(name = "account_id", unique = true)
     private Account account;
+
+    public Patient(Long patientId, String name, String phone, LocalDate dataNascimento) {
+        this.patientId = patientId;
+        this.name = name;
+        this.phone = phone;
+        this.dataNascimento = dataNascimento;
+    }
 }

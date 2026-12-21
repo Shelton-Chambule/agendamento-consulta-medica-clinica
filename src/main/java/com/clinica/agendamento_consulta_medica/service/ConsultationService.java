@@ -1,7 +1,6 @@
 package com.clinica.agendamento_consulta_medica.service;
-
-import com.clinica.agendamento_consulta_medica.dto.consultation.ConsultationRequest;
-import com.clinica.agendamento_consulta_medica.dto.consultation.ConsultationResponse;
+import com.clinica.agendamento_consulta_medica.dto.request.ConsultationRequest;
+import com.clinica.agendamento_consulta_medica.dto.response.ConsultationResponse;
 import com.clinica.agendamento_consulta_medica.entity.Account;
 import com.clinica.agendamento_consulta_medica.entity.Consultation;
 import com.clinica.agendamento_consulta_medica.entity.Doctor;
@@ -23,7 +22,6 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-
 import java.time.Duration;
 import java.time.LocalDate;
 import java.time.LocalTime;
@@ -36,7 +34,7 @@ public class ConsultationService {
     protected final ConsultationRepository consultationRepository;
     private final DoctorRepository doctorRepository;
     protected final HistoryPatientService historyPatientService;
-    protected final ConsultationMapper consultationMapper;
+    protected   final ConsultationMapper consultationMapper;
     private final CurrentUserService currentUserService;
 
     @Transactional
@@ -63,11 +61,7 @@ public class ConsultationService {
             throw new ScheduleConflictException("The doctor already has an appointment scheduled for this time.");
         }
 
-        Consultation consultation = new Consultation();
-        consultation.setDate(request.getDate());
-        consultation.setDuration(request.getDuration());
-        consultation.setStartTime(request.getStartTime());
-        consultation.setConsultationDescription(request.getConsultationDescription());
+        Consultation consultation = consultationMapper.toEntity(request);
         consultation.setDoctor(doctor);
         consultation.setPatient(patient);
         consultation.setStatusConsultation(StatusConsultation.WAITING);
@@ -78,32 +72,36 @@ public class ConsultationService {
         return consultationMapper.toResponse(saved);
     }
 
-    public Page<ConsultationResponse> findAll(Pageable pageable) {
+    public Page<ConsultationResponse> findAllConsultation(Pageable pageable) {
         log.debug("Fetching consultations page: {}", pageable);
         Page<Consultation> consultationPage = consultationRepository.findAll(pageable);
-        return consultationMapper.toResponsePage(consultationPage);
+        Page<ConsultationResponse> responses = consultationPage.map(consultationMapper::toResponse);
+        return responses;
     }
 
-    public ConsultationResponse findById(Long id, Authentication authentication) {
-        log.debug("Fetching consultation with id: {}", id);
-        Consultation consultation = getConsultation(id);
+
+    public ConsultationResponse findByIdConsultation(Long consultationId, Authentication authentication) {
+        log.debug("Fetching consultation with id: {}", consultationId);
+        Consultation consultation = getConsultation(consultationId);
         ensureParticipantOrAdmin(consultation, authentication);
+
+        log.info("Consultation with id:{}", consultationId);
         return consultationMapper.toResponse(consultation);
     }
 
     @Transactional
-    public void deleteById(Long id, Authentication authentication) {
-        log.info("Deleting consultation with id: {}", id);
-        Consultation consultation = getConsultation(id);
+    public void deleteConsultationById(Long consultationId, Authentication authentication) {
+        log.info("Deleting consultation with id: {}", consultationId);
+        Consultation consultation = getConsultation(consultationId);
         ensurePatientOwnerOrAdmin(consultation.getPatient(), authentication);
         ensureWaiting(consultation);
 
         try {
             consultationRepository.delete(consultation);
             consultationRepository.flush();
-            log.info("Consultation id {} deleted successfully.", id);
+            log.info("Consultation id {} deleted successfully.", consultationId);
         } catch (DataIntegrityViolationException exception) {
-            log.error("Failed to delete consultation id {} due to a data integrity violation.", id, exception);
+            log.error("Failed to delete consultation id {} due to a data integrity violation.", consultationId, exception);
             throw new DataBaseException("The consultation cannot be deleted because it is referenced by other records.");
         }
     }
@@ -120,6 +118,7 @@ public class ConsultationService {
             log.warn("Doctor not found with id: {}", request.getDoctor());
             return new ResourceNotFoundException(request.getDoctor());
         });
+
         if (hasScheduleConflict(doctor, request.getDate(), request.getStartTime(), request.getDuration(), consultation.getId())) {
             log.warn("Schedule conflict detected while updating consultation id {}", id);
             throw new ScheduleConflictException("The doctor already has an appointment scheduled for this time.");
@@ -128,6 +127,7 @@ public class ConsultationService {
         consultation.setDate(request.getDate());
         consultation.setStartTime(request.getStartTime());
         consultation.setDuration(request.getDuration());
+        consultation.setConsultationDescription(request.getConsultationDescription());
         consultation.setDoctor(doctor);
         Consultation saved = consultationRepository.save(consultation);
         log.info("Consultation id {} updated successfully.", id);

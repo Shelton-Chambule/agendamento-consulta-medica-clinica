@@ -1,4 +1,4 @@
-package com.clinica.agendamento_consulta_medica.dto.medicalShedule;
+package com.clinica.agendamento_consulta_medica.dto.request;
 import com.clinica.agendamento_consulta_medica.entity.MedicalSchedule;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import com.fasterxml.jackson.annotation.JsonProperty;

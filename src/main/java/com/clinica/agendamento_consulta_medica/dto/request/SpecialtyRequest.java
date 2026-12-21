@@ -1,4 +1,4 @@
-package com.clinica.agendamento_consulta_medica.dto.specialty;
+package com.clinica.agendamento_consulta_medica.dto.request;
 import com.clinica.agendamento_consulta_medica.entity.Specialty;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;

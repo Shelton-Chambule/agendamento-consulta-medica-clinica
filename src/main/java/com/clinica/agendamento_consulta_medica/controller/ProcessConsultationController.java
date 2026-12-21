@@ -1,5 +1,5 @@
 package com.clinica.agendamento_consulta_medica.controller;
-import com.clinica.agendamento_consulta_medica.dto.consultation.ConsultationResponse;
+import com.clinica.agendamento_consulta_medica.dto.response.ConsultationResponse;
 import com.clinica.agendamento_consulta_medica.service.ProcessConsultationService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;

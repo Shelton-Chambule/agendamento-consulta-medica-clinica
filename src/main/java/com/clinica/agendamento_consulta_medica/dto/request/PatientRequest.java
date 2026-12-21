@@ -1,8 +1,9 @@
-package com.clinica.agendamento_consulta_medica.dto.patient;
+package com.clinica.agendamento_consulta_medica.dto.request;
 import com.clinica.agendamento_consulta_medica.entity.Patient;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.validation.constraints.*;
+import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
@@ -11,6 +12,7 @@ import java.time.LocalDate;
 @Setter
 @Getter
 @NoArgsConstructor
+@AllArgsConstructor
 public class PatientRequest {
 
     @NotBlank(message = "Name is required.")

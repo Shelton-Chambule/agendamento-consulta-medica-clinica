@@ -1,7 +1,8 @@
 package com.clinica.agendamento_consulta_medica.service;
 
-import com.clinica.agendamento_consulta_medica.dto.prescrition.PrescriptionRequest;
-import com.clinica.agendamento_consulta_medica.dto.prescrition.PrescriptionResponse;
+import com.clinica.agendamento_consulta_medica.dto.request.PrescriptionRequest;
+import com.clinica.agendamento_consulta_medica.dto.response.PrescriptionResponse;
+import com.clinica.agendamento_consulta_medica.dto.response.SpecialtyResponse;
 import com.clinica.agendamento_consulta_medica.entity.Consultation;
 import com.clinica.agendamento_consulta_medica.entity.Prescription;
 import com.clinica.agendamento_consulta_medica.entity.enums.StatusConsultation;
@@ -57,7 +58,8 @@ public class PrescriptionService {
     public Page<PrescriptionResponse> findAll(Pageable pageable) {
         log.debug("Fetching prescriptions page: {}", pageable);
         Page<Prescription> prescriptions = prescriptionRepository.findAll(pageable);
-        return prescriptionMapper.toResponsePage(prescriptions);
+        Page<PrescriptionResponse> prescriptionResponsePage = prescriptions.map(prescriptionMapper::toResponse);
+        return prescriptionResponsePage;
     }
 
     public PrescriptionResponse findById(Long id, Authentication authentication) {

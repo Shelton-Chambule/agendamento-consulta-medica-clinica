@@ -1,6 +1,6 @@
 package com.clinica.agendamento_consulta_medica.service;
-import com.clinica.agendamento_consulta_medica.dto.patient.PatientRequest;
-import com.clinica.agendamento_consulta_medica.dto.patient.PatientResponse;
+import com.clinica.agendamento_consulta_medica.dto.request.PatientRequest;
+import com.clinica.agendamento_consulta_medica.dto.response.PatientResponse;
 import com.clinica.agendamento_consulta_medica.entity.Account;
 import com.clinica.agendamento_consulta_medica.entity.Patient;
 import com.clinica.agendamento_consulta_medica.entity.enums.AccountRole;
@@ -41,14 +41,10 @@ public class PatientService {
         }
 
         Account account = new Account();
-        account.setLogin(request.getLogin());
         account.setPassword(passwordEncoder.encode(request.getPassword()));
         account.setAccountRole(AccountRole.PATIENT);
 
-        Patient patient = new Patient();
-        patient.setName(request.getName());
-        patient.setPhone(request.getPhone());
-        patient.setDataNascimento(request.getDataNascimento());
+        Patient patient = patientMapper.toEntity(request);
         patient.setAccount(account);
 
         Patient saved = patientRepository.save(patient);
@@ -56,13 +52,14 @@ public class PatientService {
         return patientMapper.toResponse(saved);
     }
 
-    public Page<PatientResponse> findAll(Pageable pageable) {
+    public Page<PatientResponse> findAllPatient(Pageable pageable) {
         log.debug("Fetching patients page: {}", pageable);
         Page<Patient> patients = patientRepository.findAll(pageable);
-        return patientMapper.toResponsePage(patients);
+        Page<PatientResponse> patientResponsePage = patients.map(patientMapper::toResponse);
+        return patientResponsePage;
     }
 
-    public PatientResponse findById(Long id, Authentication authentication) {
+    public PatientResponse findByIdPatient(Long id, Authentication authentication) {
         log.debug("Fetching patient with id: {}", id);
         Patient patient = patientRepository.findById(id).orElseThrow(() -> {
             log.warn("Patient not found with id: {}", id);

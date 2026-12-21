@@ -1,5 +1,5 @@
 package com.clinica.agendamento_consulta_medica.service;
-import com.clinica.agendamento_consulta_medica.dto.consultation.ConsultationResponse;
+import com.clinica.agendamento_consulta_medica.dto.response.ConsultationResponse;
 import com.clinica.agendamento_consulta_medica.entity.Consultation;
 import com.clinica.agendamento_consulta_medica.entity.enums.StatusConsultation;
 import com.clinica.agendamento_consulta_medica.exception.ProcessConsultation;
@@ -10,6 +10,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+
 
 @Slf4j
 @Service
@@ -32,10 +33,11 @@ public class ProcessConsultationService extends ConsultationService {
 
         consultation.setStatusConsultation(StatusConsultation.CONFIRMED);
         Consultation saved = consultationRepository.save(consultation);
-        historyPatientService.updateStatus(saved);
+          historyPatientService.updateStatus(saved);
         log.info("Consultation id {} confirmed successfully.", id);
         return consultationMapper.toResponse(saved);
     }
+
 
     @Transactional
     public ConsultationResponse processConsultationConfirmed(Long id, Authentication authentication) {
@@ -55,6 +57,7 @@ public class ProcessConsultationService extends ConsultationService {
         return consultationMapper.toResponse(saved);
     }
 
+
     @Transactional
     public ConsultationResponse processConsultationScheduled(Long id, Authentication authentication) {
         log.info("Marking consultation as carried out, id: {}", id);
@@ -72,6 +75,7 @@ public class ProcessConsultationService extends ConsultationService {
         log.info("Consultation id {} marked as carried out successfully.", id);
         return consultationMapper.toResponse(saved);
     }
+
 
     @Transactional
     public ConsultationResponse processConsultationCanceled(Long id, Authentication authentication) {
